@@ -250,6 +250,28 @@ index } }` or `null` when the feature is off, drilled the same way as
 the theme from JavaScript.
 
 
+### Installable App and Offline Use
+
+The app is a PWA, configured entirely in `vite.config.js` through
+`vite-plugin-pwa`; the manifest and the service worker are build output and
+there is no hand-written worker.
+
+- Only the app shell is precached: the built JS, CSS and HTML plus the
+  icons.
+- Scripts are cached on demand. `/scripts/*.json` is served network first
+  with a 4 second timeout, so an online device always gets the deployed
+  script and the cached copy is only the fallback. A script therefore works
+  offline once it has been opened on that device, and not before.
+- Picking a never-opened script without a connection sets `loadError` in
+  `App.vue`, which shows a notice instead of the previous script's text.
+- The worker updates itself (`registerType: 'autoUpdate'`), with no prompt.
+- The icons in `public/icons/` are resized from `public/logo.png`. The
+  maskable and Apple touch variants sit on white with padding, because the
+  logo is transparent and both platforms crop or fill the canvas.
+
+Browser offline emulation does not reach the service worker's own requests,
+so to test offline behaviour stop the preview server instead.
+
 ### State Management
 
 - **No Vuex/Pinia**: State managed via props and reactive objects

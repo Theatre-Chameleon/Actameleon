@@ -91,8 +91,14 @@ const markActive = (script) => {
 
 const script = reactive({});
 
+// Set when the selected script could not be fetched. Scripts are cached for
+// offline use only once they have been opened, so this is the normal outcome
+// of picking a never-opened script without a connection.
+const loadError = ref(false);
+
 const loadScript = async (scriptRef) => {
   if (!scriptRef) return;
+  loadError.value = false;
   if(!scriptRef.script) {
     try {
     
@@ -104,6 +110,11 @@ const loadScript = async (scriptRef) => {
       
     } catch (error) {
       console.error('Failed to load script data:', error);
+      // Drop the previous script's acts rather than show them under the
+      // newly selected title.
+      script.acts = [];
+      loadError.value = true;
+      return;
     }
   }
   // Language lives in the registry, not in the parsed JSON: the sync job
@@ -245,6 +256,10 @@ const selectScript = (scriptName) => {
     />
 
     <!-- Script Content -->
+    <p v-if="loadError" role="alert" class="my-8 text-center text-gray-500 dark:text-gray-400">
+      This script could not be loaded. Scripts are saved for offline use the first time they are opened, so open it once while online.
+    </p>
+
     <ScriptDisplay :script="script" :hide-to-check="config.hideText" :actor-colors="actorColors" v-if="script" v-cloak @play-from="playFrom"/>
 
     <!-- Floating Action Buttons -->
