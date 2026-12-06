@@ -50,5 +50,12 @@
         "sourceUrl": "https://docs.google.com/document/d/1XMm8hhld3k8XnXAuYPbh7I1jxTc20zVr/edit",
         "language": "be-BY",
         "ttsFallback": ["ru-RU"]
+    },
+    {
+        "name": "god",
+        "title": "Бог",
+        "url": "/scripts/god.json",
+        "md": "/scripts/god.md",
+        "sourceUrl": "https://docs.google.com/document/d/1hiOaQhoPm1y2XuKx-DERq3PBjHdp-dviLZNfzch4uRI/edit"
     }
 ]
